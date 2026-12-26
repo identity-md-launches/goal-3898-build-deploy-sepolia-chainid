@@ -38,10 +38,32 @@ forge test --offline --fuzz-seed 0x1234 --fuzz-runs 1024
 forge fmt --check
 ```
 
-The ABI is in `out/PST.sol/PST.json` under `abi` after a default build. The 13 tests in `test/PST.t.sol` cover the production singleton, transfers, callback behavior, interface IDs, metadata, royalty extremes and an alternate 32-leaf tree through sellout. PST measured 7,104 runtime bytes and 7,719 initcode bytes. Slither reported zero high findings. Its medium warning at `lib/openzeppelin-contracts/contracts/utils/Base64.sol:55` concerns intentional padded encoding length. Every three input bytes require four output characters, including a final partial group, hence four times the rounded-up group count.
+The ABI is committed at [`docs/abi/PST.json`](docs/abi/PST.json): 21 functions, 5 events, 13 errors and the no-argument nonpayable constructor. It is the output of `forge inspect src/PST.sol:PST abi --json` and equals the `abi` field of `out/PST.sol/PST.json` after a build. Regenerate it with that command whenever `src/PST.sol` changes.
+
+The suite has 42 tests in 9 suites across five files.
+
+| File | Tests | Coverage |
+| --- | --- | --- |
+| `test/PST.t.sol` | 13 | The production singleton, transfers, callback behavior, interface IDs, metadata, royalty extremes and an alternate 32-leaf tree through sellout. |
+| `test/PSTLaunch.t.sol` | 16 | CREATE2 creation from a factory on Sepolia and its failure on other chains, the forbidden-opcode walk over the runtime, the selectors and topics the ABI file documents, a receiver callback that claims for a second account, refuses, or forwards the token mid-mint, the cap under reentry, exact `MetadataUpdate` counts, uneven trees with proofs of different lengths, and a stateful invariant that `totalSupply()` equals the number of addresses that claimed and the number of minted IDs. |
+| `test/PSTLifecycle.t.sol` | 7 | An operator cannot claim for the member, ETH sent with a claim is refused and a free retry still mints ID 1, reverted transfers keep approvals, zero addresses and unissued IDs revert, the royalty remainder at any price with an untaxed round trip, two valid proof paths for one account still give one claim, and receiving a piece neither spends a claim nor changes another piece's metadata. |
+| `test/PSTSingletonInvariant.t.sol` | 1 | A stateful invariant on the production singleton root: claim rights, owners and balances match the history of calls a handler made. |
+| `test/PSTWalletGas.t.sol` | 5 | The claim and safe transfers return and emit the same at the lowest gas limit that does not revert as with gas to spare, with and without receiver code. A wrong receiver selector rolls back and allows a retry. `test/helpers/` holds the harness. |
+
+PST measured 7,104 runtime bytes and 7,719 initcode bytes. Slither reported zero high findings. Its medium warning at `lib/openzeppelin-contracts/contracts/utils/Base64.sol:55` concerns intentional padded encoding length. Every three input bytes require four output characters, including a final partial group, hence four times the rounded-up group count.
+
+## Deployment
+
+**The collection is not deployed.** Release 3899 was parked before deployment, so there is no contract address, deployment transaction or published claim page.
+
+- [`docs/DEPLOY.md`](docs/DEPLOY.md) is the operator guide for a later deployment on Sepolia: the `forge create` command, the bytecode hashes to expect, the `cast` checks to run afterwards with their expected answers, and the values to copy into `site/deployment.json`.
+- [`site/`](site/) holds the static claim page, which reads the deployment from `site/deployment.json`.
+- The constructor reverts with `WrongChain()` on every chain except 11155111.
+- The only address that can claim is the treasury `0x4e0fA57Bde726079356537E2F34d671E9F41ADbc`. The claim is free apart from gas, so that account needs Sepolia ETH. If it runs code, that code must accept ERC-721 safe transfers. The single claim this root allows must not be spent as a test.
 
 ## Credits
 
+- [Launch 3899, release candidate](https://github.com/identity-md-launches/launch-3899-workflow-contract-stage-context/tree/f5061498f4861a7af1800ecc34810ff7a7583b09) at commit `f5061498f4861a7af1800ecc34810ff7a7583b09` supplied `docs/abi/PST.json`, `test/PSTLaunch.t.sol`, `test/PSTLifecycle.t.sol`, `test/PSTSingletonInvariant.t.sol`, `test/PSTWalletGas.t.sol` and `test/helpers/`, copied unchanged. Its `src/PST.sol` is identical to this one.
 - [Launch 419, AllowlistClaim](https://github.com/identity-md-launches/launch-419-allowlist-claim-small-value-free/blob/HEAD/src/AllowlistClaim.sol) supplied the packed leaf and sorted pair convention. PST uses a Solidity mapping for claim state.
 - [Launch 3253, GodsOfIMDInhabitants](https://github.com/identity-md-launches/launch-3253-launch-gods-imd-contracts/blob/HEAD/src/GodsOfIMDInhabitants.sol) informed ERC-721, ERC-4906 and ERC-2981 composition. PST implements the immutable royalty quote directly.
 - [OpenZeppelin Contracts 5.2.0](https://github.com/OpenZeppelin/openzeppelin-contracts/tree/v5.2.0) is vendored under `lib/openzeppelin-contracts/` with its MIT license. Strings and Math retain only the required formatting and decimal logarithm functions. Retained function bodies are unchanged.

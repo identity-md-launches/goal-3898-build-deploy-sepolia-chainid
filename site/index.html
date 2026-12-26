@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Claim a Personal Superposition Token (P$T) on Sepolia</title>
+<meta name="description" content="Free allowlist claim for the Personal Superposition Token on the Sepolia testnet.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./js/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <span class="brand">P$T</span>
+  <span class="net">Sepolia testnet</span>
+</header>
+
+<main>
+  <div class="top">
+    <div class="intro">
+      <h1>Claim a Personal Superposition Token</h1>
+      <p class="lede">One free claim per allowlisted address, plus gas.</p>
+    </div>
+
+    <section class="claim" id="claim" data-tone="busy" aria-label="Claim">
+      <div role="status">
+        <h2 id="status-title">Loading</h2>
+        <p id="status-body">Reading the deployment details.</p>
+      </div>
+      <button id="action" type="button" disabled>Loading…</button>
+      <noscript><p>This page needs JavaScript to talk to your wallet.</p></noscript>
+      <dl id="metadata" class="rows" hidden></dl>
+      <dl id="facts" class="rows" hidden></dl>
+      <ul id="links" class="links" hidden></ul>
+    </section>
+
+    <figure class="tiles">
+      <svg viewBox="-3 -3 268 196" role="img" aria-label="A Penrose kite and dart joined into a rhombus">
+        <path class="kite" d="M0 95 131 0l31 95-31 95z"/>
+        <path class="dart" d="m262 95-131-95 31 95-31 95z"/>
+      </svg>
+      <figcaption>Penrose kite and dart, the first two pieces of the line. Tokens carry text metadata and no image.</figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2>What you are claiming</h2>
+    <dl class="terms">
+      <div><dt>One available place</dt><dd>A claim takes the next place in claim order. No tile is reserved for any address.</dd></div>
+      <div><dt>One mint on this deployment</dt><dd>The test allowlist holds a single address, so only the first piece can be minted here. The other 27 are out of reach.</dd></div>
+      <div><dt>Free, plus gas</dt><dd>Each allowlisted address can claim once. The claim costs 0 ETH, and you pay the network fee in Sepolia test ETH.</dd></div>
+      <div><dt>$PLACE = 1</dt><dd>The same flat value on every piece. It is not tied to any launchpad token.</dd></div>
+      <div><dt>2% marketplace royalty</dt><dd>Voluntary, and paid only through marketplaces that honour it. There is no tax on transfers and no royalty on the claim.</dd></div>
+      <div><dt>Words</dt><dd>Shape pieces carry empty words. Eintile pieces carry their published label alone. No expanded words have been verified.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>The line, in claim order</h2>
+    <p>Five aperiodic shapes come first, then 23 eintile words.</p>
+    <ol class="line">
+      <li>Penrose kite</li><li>Penrose dart</li><li>Pinwheel</li><li>ein-monotile</li><li>loop-tile</li>
+      <li>eintile-02</li><li>eintile-03</li><li>eintile-04</li><li>eintile-05</li><li>eintile-06</li><li>eintile-07</li>
+      <li>eintile-08</li><li>eintile-09</li><li>eintile-10</li><li>eintile-11</li><li>eintile-12</li><li>eintile-13</li>
+      <li>eintile-14</li><li>eintile-15</li><li>eintile-16</li><li>eintile-17</li><li>eintile-18</li><li>eintile-19</li>
+      <li>eintile-20</li><li>eintile-21</li><li>eintile-22</li><li>eintile-23</li><li>eintile-24</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What the page checks</h2>
+    <p>Claiming stays off unless the contract reports these values.</p>
+    <dl class="rows">
+      <div><dt>Treasury and royalty receiver</dt><dd>0x4e0fA57Bde726079356537E2F34d671E9F41ADbc</dd></div>
+      <div><dt>Allowlist root</dt><dd>0x2d28386345be0603e2ca44176202d283b31533202b8070b80db670540dea8bb8</dd></div>
+      <div><dt>Maximum supply</dt><dd>28</dd></div>
+      <div><dt>Network</dt><dd>Sepolia, chain 11155111</dd></div>
+    </dl>
+    <p><a href="./abi/PST.json">Contract ABI</a> · <a href="./deployment.json">Deployment details</a></p>
+  </section>
+</main>
+</body>
+</html>
